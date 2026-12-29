@@ -1,0 +1,21 @@
+{
+  "note": "Messages for common mistakes, shown under R's own error. The first one that fits is used. match is a pattern tested against R's error; $1 is its first (...) group; column true/false = only when $1 is / isn't a survey column; lower = write $1 in lowercase; flag = a result that is NULL or NA instead of an error.",
+  "hints": [
+    { "match": "could not find function \"(Mean|Median|Table|Nrow|Hist|Barplot|Boxplot|Proportions|Sum|Length|Round|Tapply|Summary)\"", "lower": true, "message": "R cares about capital letters. Try `$1`." },
+    { "match": "could not find function \"([^\"]+)\"", "message": "R doesn't know a function called `$1`. Check the spelling. R cares about capital letters." },
+    { "match": "object '([^']+)' not found", "column": true, "message": "Tell R where to look: `data$$1`." },
+    { "match": "object '([^']+)' not found", "column": false, "message": "R doesn't know anything called `$1`. Check the spelling in the variable list. R cares about capital letters." },
+    { "match": "unexpected end of input", "message": "Something isn't closed. Look for a missing `)` or quote mark." },
+    { "match": "unexpected (INCOMPLETE_STRING|string constant)", "message": "Check your quote marks. Each title needs one `\"` before it and one after it." },
+    { "match": "unexpected symbol|unexpected numeric constant", "message": "You may be missing a comma." },
+    { "match": "unexpected '\\)'", "message": "There is an extra `)`, or a comma with nothing after it." },
+    { "match": "unexpected ','", "message": "There is an extra comma, or something missing between two commas." },
+    { "match": "'x' must be numeric", "message": "A histogram needs a numerical variable. Try `barplot(table(...))`." },
+    { "match": "'height' must be a vector or a matrix", "message": "A bar graph needs counts or percents. Try `barplot(table(...))`." },
+    { "match": "non-numeric argument to binary operator", "message": "R can't do arithmetic with words. Use a numerical variable, or count a categorical one with `table()`." },
+    { "match": "argument \"[^\"]+\" is missing|argument is missing", "message": "A function is missing something inside its parentheses. Compare your code with the starter code." },
+    { "match": "undefined columns selected|subscript out of bounds", "message": "No column or row has that name. Check the spelling in the variable list." },
+    { "flag": "NULL", "message": "No column has that name. Check the spelling in the variable list." },
+    { "flag": "NA", "message": "Some students left this blank. Add `na.rm = TRUE` inside the parentheses." }
+  ]
+}

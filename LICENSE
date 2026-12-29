@@ -1,0 +1,9 @@
+Copyright (c) 2026 Tim Banham. All rights reserved.
+
+The labs, code and design in this repository and on the site banhamt.github.io/240_labs are the work of
+Tim Banham. Students may use the site for their own coursework. No other permission is granted: you may
+not copy, modify, redistribute, or reuse any part of it (including in other courses or materials)
+without written permission.
+
+vendor/codemirror is CodeMirror 5, (c) Marijn Haverbeke and others, under the MIT license in that folder.
+R runs in the browser with webR (https://docs.r-wasm.org/webr/), loaded from its own site.

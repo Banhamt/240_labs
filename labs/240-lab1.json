@@ -1,0 +1,238 @@
+{
+  "id": "240-lab1",
+  "course": "240",
+  "course_title": "Math 240",
+  "title": "Lab 1: The class survey",
+  "short": "Lab 1",
+  "covers": "Graphs and summaries of categorical and numerical data in R",
+  "storage": "labs:240-lab1",
+  "data": {
+    "file": "240-w26-survey.csv",
+    "as": "survey.csv",
+    "read": "data <- read.csv(\"survey.csv\", header = TRUE, na.strings = c(\"NA\", \"\"))",
+    "variables": "240-w26-survey.vars.json",
+    "about": "Answers from a survey of one Math 240 class. Each row is one student."
+  },
+  "intro": "In this lab you use R to explore a survey of one Math 240 class. Type or change the code in the box, then press **Run**. You can try as many times as you like; nothing is lost for a wrong try.",
+  "parts": [
+    {
+      "id": "A",
+      "title": "Part A: Categorical data",
+      "steps": [
+        {
+          "id": "A1",
+          "title": "Meet the data",
+          "text": "The survey is loaded into R as `data`. Each row is one student. Run the code.",
+          "starter": "nrow(data)",
+          "solution": "nrow(data)",
+          "ask": [
+            { "label": "How many students took the survey?", "answer": "nrow(data)" }
+          ]
+        },
+        {
+          "id": "A2",
+          "title": "Count a category",
+          "text": "`table()` counts how many students gave each answer. Change `fav_meal` to `cat_or_dog`, then run the code.",
+          "starter": "table(data$fav_meal)",
+          "solution": "table(data$cat_or_dog)",
+          "miss": { "value": "This still isn't the table for `cat_or_dog`. Change the name after the `$`." },
+          "ask": [
+            { "label": "How many students prefer cats?", "answer": "table(data$cat_or_dog)[[\"Cats\"]]" }
+          ]
+        },
+        {
+          "id": "A3",
+          "title": "Turn counts into percents",
+          "text": "`proportions()` turns counts into proportions. Multiplying by 100 gives percents. Run the code.",
+          "starter": "tab <- table(data$fav_meal)\nproportions(tab) * 100",
+          "solution": "tab <- table(data$fav_meal)\nproportions(tab) * 100",
+          "ask": [
+            { "label": "What percent of students chose Dinner as their favorite meal?", "answer": "(proportions(tab) * 100)[[\"Dinner\"]]", "unit": "%" }
+          ]
+        },
+        {
+          "id": "A4",
+          "title": "Make a bar graph",
+          "text": "Add a title between the quotes after `main =` and a y-axis label after `ylab =`. Then run the code.",
+          "starter": "tab <- table(data$fav_season)\nbarplot(proportions(tab) * 100,\n        main = \"\",\n        ylab = \"\",\n        col = \"skyblue\")",
+          "solution": "tab <- table(data$fav_season)\nbarplot(proportions(tab) * 100,\n        main = \"Favorite Season\",\n        ylab = \"Percent of students\",\n        col = \"skyblue\")",
+          "plot": { "fn": "barplot", "labels": ["main", "ylab"] },
+          "miss": { "data": "The graph should show the percents for `fav_season`. Press Start over to get the starter code back." },
+          "choose": {
+            "prompt": "What stands out in the graph?",
+            "choices": [
+              "Winter is much less popular than the other three seasons",
+              "Summer is chosen by more than half the class",
+              "All four seasons are about equally popular",
+              "Spring is the least popular"
+            ],
+            "correct": 0
+          }
+        },
+        {
+          "id": "A5",
+          "title": "Compare two groups",
+          "text": "This table has a column for each pet preference. `margin = 2` makes each **column** add to 100%. Run the code.",
+          "starter": "tab <- table(data$rock_collect, data$cat_or_dog)\nproportions(tab, margin = 2) * 100",
+          "solution": "tab <- table(data$rock_collect, data$cat_or_dog)\nproportions(tab, margin = 2) * 100",
+          "ask": [
+            {
+              "label": "What percent of cat people collect rocks?",
+              "answer": "(proportions(tab, margin = 2) * 100)[\"Yes\", \"Cats\"]",
+              "unit": "%",
+              "hints": [
+                {
+                  "value": "(proportions(tab, margin = 1) * 100)[\"Yes\", \"Cats\"]",
+                  "message": "That is the percent of rock collectors who prefer cats. Start with the cat people instead."
+                },
+                {
+                  "value": "(proportions(tab, margin = 2) * 100)[\"No\", \"Cats\"]",
+                  "message": "That is the percent of cat people who don't collect rocks. Read the Yes row."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A6",
+          "title": "Comparative bar graph",
+          "text": "This graphs the table from the last step (`tab`). Add a title, then run the code.",
+          "before": "tab <- table(data$rock_collect, data$cat_or_dog)",
+          "starter": "barplot(proportions(tab, margin = 2) * 100,\n        beside = TRUE,\n        main = \"\",\n        ylab = \"Percent\",\n        ylim = c(0, 115),\n        col = c(\"wheat\", \"steelblue\"),\n        legend.text = c(\"Doesn't collect rocks\", \"Collects rocks\"),\n        args.legend = list(x = \"topleft\", bty = \"n\"))",
+          "solution": "barplot(proportions(tab, margin = 2) * 100,\n        beside = TRUE,\n        main = \"Rock Collecting by Pet Preference\",\n        ylab = \"Percent\",\n        ylim = c(0, 115),\n        col = c(\"wheat\", \"steelblue\"),\n        legend.text = c(\"Doesn't collect rocks\", \"Collects rocks\"),\n        args.legend = list(x = \"topleft\", bty = \"n\"))",
+          "plot": { "fn": "barplot", "labels": ["main", "ylab"] },
+          "choose": {
+            "prompt": "Which conclusion fits the graph?",
+            "choices": [
+              "In this class, pet preference and rock collecting appear to be associated",
+              "Owning a cat causes people to collect rocks",
+              "There is no relationship between the two",
+              "Most cat people do not collect rocks"
+            ],
+            "correct": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Part B: Numerical data",
+      "steps": [
+        {
+          "id": "B1",
+          "title": "Mean and median",
+          "text": "`books_per_year` is the number of books each student reads in a year. Run the code to find its mean and median.",
+          "starter": "mean(data$books_per_year)\nmedian(data$books_per_year)",
+          "solution": "mean(data$books_per_year)\nmedian(data$books_per_year)",
+          "ask": [
+            { "label": "Mean", "answer": "mean(data$books_per_year)" },
+            { "label": "Median", "answer": "median(data$books_per_year)" }
+          ]
+        },
+        {
+          "id": "B2",
+          "title": "Histogram",
+          "text": "Add a title after `main =` and an x-axis label after `xlab =`. Then run the code.",
+          "starter": "hist(data$books_per_year,\n     right = FALSE,\n     main = \"\",\n     xlab = \"\",\n     col = \"skyblue\")",
+          "solution": "hist(data$books_per_year,\n     right = FALSE,\n     main = \"Books Read Per Year\",\n     xlab = \"Books\",\n     col = \"skyblue\")",
+          "plot": { "fn": "hist", "labels": ["main", "xlab"] },
+          "miss": { "data": "The histogram should show `data$books_per_year`. Press Start over to get the starter code back." },
+          "choose": {
+            "prompt": "Why is the mean so much larger than the median?",
+            "choices": [
+              "The distribution is right skewed; a few heavy readers pull the mean up",
+              "The distribution is left skewed; many non-readers pull the mean up",
+              "The distribution is symmetric",
+              "The median ignores students who read 0 books"
+            ],
+            "correct": 0
+          }
+        },
+        {
+          "id": "B3",
+          "title": "Boxplot",
+          "text": "Run the code. In a boxplot, each outlier is drawn as its own circle.",
+          "starter": "boxplot(data$books_per_year,\n        horizontal = TRUE,\n        main = \"Books Read Per Year\",\n        xlab = \"Books\",\n        col = \"lightcoral\")",
+          "solution": "boxplot(data$books_per_year,\n        horizontal = TRUE,\n        main = \"Books Read Per Year\",\n        xlab = \"Books\",\n        col = \"lightcoral\")",
+          "plot": { "fn": "boxplot", "labels": ["main", "xlab"] },
+          "ask": [
+            { "label": "How many outliers are there?", "answer": "length(boxplot.stats(data$books_per_year)$out)" }
+          ]
+        },
+        {
+          "id": "B4",
+          "title": "Compare groups",
+          "text": "`work_per_week ~ car` makes one boxplot of hours worked for each answer to `car`. `tapply()` then finds the mean of each group. Run the code.",
+          "starter": "boxplot(work_per_week ~ car, data = data,\n        main = \"Hours Worked by Car Ownership\",\n        xlab = \"Has a car?\", ylab = \"Hours per week\",\n        col = c(\"wheat\", \"steelblue\"))\ntapply(data$work_per_week, data$car, mean)",
+          "solution": "boxplot(work_per_week ~ car, data = data,\n        main = \"Hours Worked by Car Ownership\",\n        xlab = \"Has a car?\", ylab = \"Hours per week\",\n        col = c(\"wheat\", \"steelblue\"))\ntapply(data$work_per_week, data$car, mean)",
+          "plot": { "fn": "boxplot", "labels": ["main", "xlab", "ylab"] },
+          "ask": [
+            {
+              "label": "What is the mean number of hours worked per week for students who have a car?",
+              "answer": "tapply(data$work_per_week, data$car, mean)[[\"Yes\"]]",
+              "hints": [
+                {
+                  "value": "tapply(data$work_per_week, data$car, mean)[[\"No\"]]",
+                  "message": "That is the mean for students with no car. Read the number under Yes."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "title": "Part C: Your own findings",
+      "steps": [
+        {
+          "id": "C1",
+          "type": "finding",
+          "kind": "categorical",
+          "title": "A categorical finding",
+          "text": "Now find something of your own about **categorical** data. Choose a graph and variables that Parts A and B didn't graph, then press **Write the starter code**. Fill in the title and labels, and change anything else you like.",
+          "fns": ["barplot"],
+          "graphs": [
+            {
+              "name": "Bar graph of one variable",
+              "pick": [{ "label": "Variable", "type": "categorical" }],
+              "starter": "tab <- table(data${1})\nround(proportions(tab) * 100, 1)\nbarplot(proportions(tab) * 100,\n        main = \"\",\n        ylab = \"\",\n        col = \"skyblue\")"
+            },
+            {
+              "name": "Comparative bar graph of two variables",
+              "pick": [{ "label": "Compare these groups", "type": "categorical" }, { "label": "on this variable", "type": "categorical" }],
+              "starter": "tab <- table(data${2}, data${1})\nround(proportions(tab, margin = 2) * 100, 1)\nbarplot(proportions(tab, margin = 2) * 100,\n        beside = TRUE,\n        main = \"\",\n        xlab = \"\",\n        ylab = \"Percent\",\n        ylim = c(0, 130),\n        legend.text = TRUE,\n        args.legend = list(x = \"topleft\", bty = \"n\"))"
+            }
+          ],
+          "write": "What does the graph show? What is interesting or surprising? Write 2 to 4 sentences, and include at least one number from the graph or the R output."
+        },
+        {
+          "id": "C2",
+          "type": "finding",
+          "kind": "numerical",
+          "title": "A numerical finding",
+          "text": "Now find something of your own about **numerical** data. Choose a graph and variables that Parts A and B didn't graph, then press **Write the starter code**. Fill in the title and labels, and change anything else you like.",
+          "fns": ["hist", "boxplot"],
+          "graphs": [
+            {
+              "name": "Histogram",
+              "pick": [{ "label": "Variable", "type": "numerical" }],
+              "starter": "mean(data${1}, na.rm = TRUE)\nmedian(data${1}, na.rm = TRUE)\nhist(data${1},\n     right = FALSE,\n     main = \"\",\n     xlab = \"\",\n     col = \"skyblue\")"
+            },
+            {
+              "name": "Boxplot",
+              "pick": [{ "label": "Variable", "type": "numerical" }],
+              "starter": "summary(data${1})\nboxplot(data${1},\n        horizontal = TRUE,\n        main = \"\",\n        xlab = \"\",\n        col = \"lightcoral\")"
+            },
+            {
+              "name": "Boxplots that compare groups",
+              "pick": [{ "label": "Variable", "type": "numerical" }, { "label": "Groups", "type": "categorical" }],
+              "starter": "tapply(data${1}, data${2}, mean, na.rm = TRUE)\nboxplot({1} ~ {2}, data = data,\n        main = \"\",\n        xlab = \"\",\n        ylab = \"\",\n        col = \"wheat\")"
+            }
+          ],
+          "write": "What does the graph show? What is interesting or surprising? Write 2 to 4 sentences, and include at least one number from the graph or the R output."
+        }
+      ]
+    }
+  ]
+}
